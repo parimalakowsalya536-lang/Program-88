@@ -1,0 +1,71 @@
+# Sparse Matrix Representation and Transpose
+
+def create_sparse(matrix):
+    sparse = []
+    rows = len(matrix)
+    cols = len(matrix[0])
+    count = 0
+
+    # Count non-zero elements
+    for i in range(rows):
+        for j in range(cols):
+            if matrix[i][j] != 0:
+                count += 1
+
+    # First row contains matrix information
+    sparse.append([rows, cols, count])
+
+    # Store row, column, value
+    for i in range(rows):
+        for j in range(cols):
+            if matrix[i][j] != 0:
+                sparse.append([i, j, matrix[i][j]])
+
+    return sparse
+
+
+def display_sparse(sparse):
+    print("Row\tCol\tValue")
+    for row in sparse:
+        print(row[0], "\t", row[1], "\t", row[2])
+
+
+def transpose_sparse(sparse):
+    rows = sparse[0][1]
+    cols = sparse[0][0]
+    num = sparse[0][2]
+
+    transpose = []
+    transpose.append([rows, cols, num])
+
+    for i in range(sparse[0][1]):
+        for j in range(1, len(sparse)):
+            if sparse[j][1] == i:
+                transpose.append([sparse[j][1], sparse[j][0], sparse[j][2]])
+
+    return transpose
+
+
+# Original Matrix
+matrix = [
+    [0, 0, 3, 0],
+    [0, 0, 5, 7],
+    [0, 0, 0, 0],
+    [2, 6, 0, 0]
+]
+
+print("Original Matrix:")
+for row in matrix:
+    print(row)
+
+# Convert to Sparse Matrix
+sparse_matrix = create_sparse(matrix)
+
+print("\nSparse Matrix Representation:")
+display_sparse(sparse_matrix)
+
+# Transpose Sparse Matrix
+transpose = transpose_sparse(sparse_matrix)
+
+print("\nTranspose Sparse Matrix:")
+display_sparse(transpose)
